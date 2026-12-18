@@ -67,5 +67,7 @@ keymap.set("n", "<leader>r", function()
 	require("craftzdog.utils").replaceHexWithHSL()
 end)
 
--- keymap for telescope-live-grep-args
-keymap.set("n", "<leader>fg", ":lua require('telescope').extensions.live_grep_args.live_grep_args()<CR>")
+-- Use builtin live_grep instead (telescope-live-grep-args not installed)
+keymap.set("n", "<leader>fg", function()
+	require("telescope.builtin").live_grep()
+end, { desc = "Live grep" })
